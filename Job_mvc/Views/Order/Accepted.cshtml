@@ -1,0 +1,114 @@
+﻿@model IEnumerable<Job_mvc.Models.Order>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+@if (Model != null )
+{
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Job_advertisementId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recept_data)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Present_data)
+            </th>
+           @*  <th>
+                @Html.DisplayNameFor(model => model.Number_Present)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Statuse)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.Accept)
+            </th>
+          @*   <th>
+                @Html.DisplayNameFor(model => model.Un_Accept)
+            </th> *@
+          @*   <th>
+                @Html.DisplayNameFor(model => model.SearcherId)
+            </th> *@
+          
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+               @*  <td>
+                    @Html.DisplayFor(modelItem => item.Job_advertisementId)
+                </td> *@
+                    <td class="job-title" data-id="@item.Job_advertisementId">
+                        <span>جاري التحميل...</span>
+                    </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Recept_data)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Present_data)
+                </td>
+              @*   <td>
+                    @Html.DisplayFor(modelItem => item.Number_Present)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Statuse)
+                </td> *@
+                    <td>
+                        @if (item.Accept == 0)
+                        {
+                            <span class="text-warning">...في الانتظار</span>
+                        }
+                        else if (item.Accept == 1)
+                        {
+                            <span class="text-success">مقبول</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">مرفوض</span>
+                        }
+                    </td>
+
+               @*  <td>
+                    @Html.DisplayFor(modelItem => item.Un_Accept)
+                </td> *@
+             
+              
+             
+            </tr>
+        }
+    </tbody>
+</table>
+}
+else
+{
+    <p class="text-danger">لا توجد بيانات مطابقة.</p>
+}
+<script>
+    $(document).ready(function () {
+        $(".job-title").each(function () {
+            var cell = $(this);
+            var jobId = cell.data("id");
+
+            $.ajax({
+                url: "/Order/GetJobTitle",
+                type: "GET",
+                data: { jobId: jobId },
+                success: function (response) {
+                    cell.html(response); // استبدال المحتوى باسم الوظيفة
+                },
+                error: function () {
+                    cell.html("غير معروف");
+                }
+            });
+        });
+    });
+</script>

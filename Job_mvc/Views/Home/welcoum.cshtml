@@ -1,0 +1,44 @@
+﻿@{
+    Layout = null; // لا نستخدم الـ Layout لأننا نعرض الصفحة داخل Modal
+}
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وظيفتي - MYJOB</title>
+    <link rel="stylesheet" href="~/css/welcoum.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="curved-header">
+        <h1 class="header-title" data-translate="welcome">مرحباً بك</h1>
+    </header>
+
+    <div class="curved-body">
+        <div class="language-selector">
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <span id="langCode">Ar</span>
+                <span id="langText" data-translate="language">اللغة</span>
+            </button>
+        </div>
+
+        <div class="main-container">
+            <div class="content-wrapper">
+                <div class="logo-container">
+                    <img src="~/img/Group 2232.png" alt="MYJOB Logo" class="logo">
+                </div>
+
+                <div class="buttons-container">
+                    <button class="auth-btn login-btn" onclick="window.location.href='/User/Login'" data-translate="login">تسجيل الدخول</button>
+                    <button class="auth-btn register-btn" onclick="window.location.href='/Home/register_type'" data-translate="register">إنشاء حساب</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/js/language.js"></script>
+</body>
+</html>
+>
+

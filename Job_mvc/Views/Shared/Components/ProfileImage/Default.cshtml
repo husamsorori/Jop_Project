@@ -1,0 +1,14 @@
+﻿@model string
+
+@if (!string.IsNullOrEmpty(Model))
+{
+    <img src="@Model" class="profile-img"
+         onerror="this.onerror=null;this.style.display='none';
+                  document.getElementById('profileIcon').style.display='inline'"
+         style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" />
+    <i id="profileIcon" class="fas fa-user-circle" style="display:none"></i>
+}
+else
+{
+    <i class="fas fa-user-circle"></i>
+}

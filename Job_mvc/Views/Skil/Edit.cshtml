@@ -1,0 +1,35 @@
+﻿@model Job_mvc.Models.Skil
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+
+}
+
+<div class="container">
+    <div class="rofile-card">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        @*     <div class="form-group">
+                <label asp-for="skai_Us" class="control-label"></label>
+                <input asp-for="skai_Us" class="form-control" />
+                <span asp-validation-for="skai_Us" class="text-danger"></span>
+            </div> *@
+            <div class="buttons">
+                <button type="submit" class="btn btn-save">تعديل</button>
+                <a asp-action="Index" class="btn btn-pdf">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

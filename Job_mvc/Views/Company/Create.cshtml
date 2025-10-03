@@ -1,0 +1,143 @@
+﻿@model Job_mvc.Models.Company
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+
+}
+<style>
+    .custom-file-upload {
+        display: inline-block;
+        padding: 10px 20px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: 0.3s;
+        text-align: center;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .custom-file-upload:hover {
+            background-color: #0056b3;
+        }
+
+        .custom-file-upload i {
+            font-size: 20px;
+        }
+
+    .file-input {
+        display: none; /* إخفاء حقل الإدخال */
+    }
+
+    #file-name {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+<div class="container">
+    <div class="rofile-card">
+        @using (Html.BeginForm("Create", "Company", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+        {
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Type_Company" class="control-label"></label>
+                <input asp-for="Type_Company" class="form-control" />
+                <span asp-validation-for="Type_Company" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Name_Company" class="control-label"></label>
+                <input asp-for="Name_Company" class="form-control" />
+                <span asp-validation-for="Name_Company" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div> 
+            <div class="form-group">
+                <label asp-for="Pass" class="control-label"></label>
+                <input asp-for="Pass" class="form-control" />
+                <span asp-validation-for="Pass" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Section" class="control-label"></label>
+                <input asp-for="Section" class="form-control" />
+                <span asp-validation-for="Section" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Desc" class="control-label"></label>
+                <input asp-for="Desc" class="form-control" />
+                <span asp-validation-for="Desc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Special" class="control-label"></label>
+                <input asp-for="Special" class="form-control" />
+                <span asp-validation-for="Special" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Img" class="control-label">رفع صورة</label>
+
+                <label for="file" class="custom-file-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> اضغط لاختيار صورة
+                </label>
+
+                <input type="file" id="file" name="file" class="file-input" onchange="updateFileName()" />
+
+                <span id="file-name">لم يتم اختيار أي صورة</span>
+
+                <span asp-validation-for="Img" class="text-danger"></span>
+            </div>
+
+          
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Phone2" class="control-label"></label>
+                <input asp-for="Phone2" class="form-control" />
+                <span asp-validation-for="Phone2" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                @Html.DropDownListFor(model => model.CountryId, (SelectList)ViewBag.Country, "اختار الدوله ", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CountryId, "", new { @class = "text-danger" })
+            </div>
+         @*    <div class="form-group">
+                <label asp-for="CountryId" class="control-label"></label>
+                <input asp-for="CountryId" class="form-control" />
+                <span asp-validation-for="CountryId" class="text-danger"></span>
+            </div> *@
+            <div class="buttons">
+                <button type="submit" class="btn btn-save">إنشاء</button>
+                <a asp-action="Index" class="btn btn-pdf">العودة للقائمة</a>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function updateFileName() {
+        var input = document.getElementById("file");
+        var fileName = input.files.length > 0 ? input.files[0].name : "لم يتم اختيار أي صورة";
+        document.getElementById("file-name").textContent = fileName;
+    }
+</script>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

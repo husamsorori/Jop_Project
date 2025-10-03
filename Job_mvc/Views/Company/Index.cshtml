@@ -1,0 +1,117 @@
+﻿@model IEnumerable<Job_mvc.Models.Company>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<table class="table">
+    <thead>
+        <tr>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.Type_Company)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name_Company)
+            </th>
+             <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th> 
+            <th>
+                @Html.DisplayNameFor(model => model.Pass)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Location)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Section)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Desc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Special)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Img)
+            </th>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phone2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CountryId)
+            </th>
+            <th>
+                <a href="javascript:void(0);" class="btn btn-primary open-modal"
+                   data-url="/Company/Create" data-title="إنشاء مستخدم جديد">
+                    اضافة
+                </a>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.Type_Company)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name_Company)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pass)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Location)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Section)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Desc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Special)
+            </td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Img))
+                    {
+                        <img src="@item.Img"
+                             class="thumbnail"
+                             onclick="showImageModal('@item.Img')"
+                             style="width: 50px; height: 50px; cursor: pointer;">
+                    }
+                    else
+                    {
+                        <span>لا يوجد صورة</span>
+                    }
+                </td>
+
+             
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone2)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CountryId)
+            </td>
+            <td>
+                    <a href="javascript:void(0);" class="btn btn-primary  open-modal"
+                       data-url="/Company/Edit/@item.Id" data-title="تعديل المستخدم">
+                        تعديل
+                    </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

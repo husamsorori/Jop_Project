@@ -1,0 +1,55 @@
+﻿ @model Userlogin 
+ @{ 
+    Layout = ""; 
+} 
+
+
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - وظيفتي</title>
+    <link rel="stylesheet" href="~/css/welcoum.css">
+</head>
+<body>
+    <header class="curved-header">
+        <h1 class="header-title" data-translate="signin">تسجيل الدخول</h1>
+    </header>
+
+    <div class="curved-body">
+        <div class="language-selector">
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <span id="langCode">Ar</span>
+                <span id="langText" data-translate="language">اللغة</span>
+            </button>
+        </div>
+
+        <div class="main-container">
+            <div class="illustration-container">
+                <img src="~/img/001.png" alt="تسجيل" class="illustration">
+            </div>
+
+            <form class="login-form" asp-action="Login" method="post">
+                <div class="form-group">
+@*                     <label asp-for="Email" class="control-label"></label>
+ *@                    <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                    <span asp-validation-for="Email" class="text-danger">   </span> 
+                    <i class="icon email-icon">📧</i>
+                </div>
+
+                <div class="form-group">
+                    @* <label asp-for="Password" class="control-label"></label> *@
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                    <span asp-validation-for="Password" class="text-danger">   </span> 
+                    <i class="icon password-icon">🔑</i>
+                </div>
+
+                <button type="submit" class="submit-btn" data-translate="login">دخول</button>
+            </form>
+        </div>
+    </div>
+    <script src="~/js/language.js"></script>
+</body>
+</html> 

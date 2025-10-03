@@ -1,0 +1,173 @@
+﻿@model Job_mvc.Models.Searcher
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+<div class="container">
+    <div class="rofile-card">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Full_name" class="control-label"></label>
+                <input asp-for="Full_name" class="form-control" />
+                <span asp-validation-for="Full_name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Type_work_hours" class="control-label"></label>
+                <input asp-for="Type_work_hours" class="form-control" />
+                <span asp-validation-for="Type_work_hours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="age" class="control-label"></label>
+                <input asp-for="age" class="form-control" />
+                <span asp-validation-for="age" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Pass" class="control-label"></label>
+                <input asp-for="Pass" class="form-control" />
+                <span asp-validation-for="Pass" class="text-danger"></span>
+            </div>
+          
+          
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Special" class="control-label"></label>
+                <input asp-for="Special" class="form-control" />
+                <span asp-validation-for="Special" class="text-danger"></span>
+            </div>
+          
+         
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="B_Date" class="control-label"></label>
+                <input asp-for="B_Date" class="form-control" />
+                <span asp-validation-for="B_Date" class="text-danger"></span>
+            </div>
+         
+            <!-- حقل الجنس -->
+            <div class="form-group">
+                <label class="control-label">الجنس</label>
+                <div>
+                    <label>
+                        <input type="radio" asp-for="Gendr" value="Male" /> ذكر
+                    </label>
+                    <label class="ms-3">
+                        <input type="radio" asp-for="Gendr" value="Female" /> أنثى
+                    </label>
+                </div>
+                <span asp-validation-for="Gendr" class="text-danger"></span>
+            </div>
+
+            <!-- حقل الصورة -->
+            <div class="form-group mb-4">
+                <label class="form-label fw-bold">الصورة الشخصية</label>
+
+                <div class="d-flex align-items-center mb-3">
+                    @if (!string.IsNullOrEmpty(Model.Img))
+                    {
+                        <div class="me-4">
+                            <img src="@Model.Img" class="img-thumbnail rounded" style="width: 120px; height: 120px; object-fit: cover;" />
+                        </div>
+                    }
+                    <div class="flex-grow-1">
+                        <div class="file-upload-wrapper">
+                            <label class="btn btn-outline-primary">
+                                <i class="fas fa-camera me-2"></i> تغيير الصورة
+                                <input type="file" name="profileImage" class="d-none" accept="image/*" onchange="previewImage(this)" />
+                            </label>
+                            <small class="d-block text-muted mt-1">يُفضل صورة شخصية واضحة</small>
+                            <div id="imagePreview" class="mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" asp-for="Img" />
+            </div>
+
+            <!-- حقل السيرة الذاتية -->
+            <div class="form-group mb-4">
+                <label class="form-label fw-bold">السيرة الذاتية</label>
+
+                <div class="d-flex align-items-center mb-3">
+                    @if (!string.IsNullOrEmpty(Model.Cv))
+                    {
+                        <div class="me-4">
+                            <div class="cv-preview p-3 bg-light rounded text-center" style="width: 120px;">
+                                <i class="fas fa-file-pdf text-danger fa-3x mb-2"></i>
+                                <div class="text-truncate small">@System.IO.Path.GetFileName(Model.Cv)</div>
+                            </div>
+                        </div>
+                    }
+                    <div class="flex-grow-1">
+                        <div class="file-upload-wrapper">
+                            <label class="btn btn-outline-secondary">
+                                <i class="fas fa-upload me-2"></i> تغيير السيرة الذاتية
+                                <input type="file" name="cvFile" class="d-none" accept=".pdf,.doc,.docx" onchange="showFileName(this)" />
+                            </label>
+                            <small class="d-block text-muted mt-1">صيغ مقبولة: PDF, Word</small>
+                            <div id="cvFileName" class="mt-2 small text-muted"></div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" asp-for="Cv" />
+            </div>
+            <!-- حقل المستوى التعليمي -->
+            <div class="form-group">
+                <label asp-for="Education_level" class="control-label"></label>
+                <select asp-for="Education_level" class="form-control" asp-items="ViewBag.EducationLevels"></select>
+                <span asp-validation-for="Education_level" class="text-danger"></span>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn btn-save">حفظ التعديلات</button>
+                <a asp-action="Index" class="btn btn-pdf">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // معاينة الصورة قبل الرفع
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" class="img-thumbnail rounded" style="width: 120px; height: 120px; object-fit: cover;" />`;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // عرض اسم ملف السيرة الذاتية
+        function showFileName(input) {
+            const fileNameDisplay = document.getElementById('cvFileName');
+            if (input.files && input.files[0]) {
+                fileNameDisplay.textContent = `تم اختيار: ${input.files[0].name}`;
+                fileNameDisplay.className = 'mt-2 small text-success';
+            } else {
+                fileNameDisplay.textContent = '';
+            }
+        }
+    </script>
+}

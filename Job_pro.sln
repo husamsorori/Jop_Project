@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Job_api", "Job_api\Job_api.csproj", "{375A6385-807F-4C5F-B679-8C00F26D2A5B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Job_mvc", "Job_mvc\Job_mvc.csproj", "{A28056E9-410F-47D9-B61D-7CB6854DC90D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{375A6385-807F-4C5F-B679-8C00F26D2A5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{375A6385-807F-4C5F-B679-8C00F26D2A5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{375A6385-807F-4C5F-B679-8C00F26D2A5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{375A6385-807F-4C5F-B679-8C00F26D2A5B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A28056E9-410F-47D9-B61D-7CB6854DC90D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A28056E9-410F-47D9-B61D-7CB6854DC90D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A28056E9-410F-47D9-B61D-7CB6854DC90D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A28056E9-410F-47D9-B61D-7CB6854DC90D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

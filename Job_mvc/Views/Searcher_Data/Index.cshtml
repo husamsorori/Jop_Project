@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Job_mvc.Models.Searcher_Data>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="content-section">
+    <div class="header">
+        <h2>الباحثين</h2>
+        <div class="date-filter">
+            <i class="far fa-calendar"></i>
+            <span>Last Month</span>
+        </div>
+    </div>
+    </div>
+
+@* <h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p> *@
+    <div class="table-container">
+<table class="table">
+    <thead>
+        <tr>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Type_work)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Img)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Special)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Location_Work)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.Type_work)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Img)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Special)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Location_Work)
+            </td>
+          @*   <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td> *@
+        </tr>
+}
+    </tbody>
+</table>
+</div>

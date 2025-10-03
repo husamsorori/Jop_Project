@@ -1,0 +1,132 @@
+﻿@model IEnumerable<Job_mvc.Models.Searcher>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<table class="table">
+    <thead>
+        <tr>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.Full_name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Type_work_hours)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Pass)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gendr)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Location)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Special)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Education_level)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Img)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.B_Date)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.Full_name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Type_work_hours)
+            </td>
+                <th>
+                    @Html.DisplayFor(modelItem => item.age)
+                </th>
+                <th>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </th>
+                <th>
+                    @Html.DisplayFor(modelItem => item.Pass)
+                </th>
+                <th>
+                    @Html.DisplayFor(modelItem => item.Gendr)
+                </th>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Cv))
+                    {
+                        <!-- أيقونة ملف PDF عند وجود رابط الملف -->
+                        <a href="@item.Cv" target="_blank">
+                            <i class="fas fa-file-pdf" style="font-size: 30px; color: red; cursor: pointer;"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <span>لا يوجد سيرة ذاتية</span>
+                    }
+                </td>
+
+              
+            <td>
+                @Html.DisplayFor(modelItem => item.Location)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Special)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Education_level)
+            </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Img))
+                    {
+                        <img src="@item.Img"
+                             class="thumbnail"
+                             onclick="showImageModal('@item.Img')"
+                             style="width: 50px; height: 50px; cursor: pointer;">
+                    }
+                    else
+                    {
+                        <span>لا يوجد صورة</span>
+                    }
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.B_Date)
+            </td>
+          
+            <td>
+                    <a href="javascript:void(0);" class="btn btn-success  open-modal"
+                       data-url="/Searcher/Edit/@item.Id" data-title="تعديل المستخدم">
+                        تعديل
+                    </a> |
+                    <a href="javascript:void(0);" class="btn btn-success  open-modal"
+                       data-url="/Searcher/Delete/@item.Id" data-title="حذف البيانات ">
+                        حذف
+                    </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

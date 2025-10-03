@@ -1,0 +1,212 @@
+﻿
+    @model IEnumerable<Job_mvc.Models.OrdersRecommendationResponse>
+
+
+@{
+    ViewData["Title"] = "Index";
+}
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["msg"]
+    </div>
+}
+<style>
+    .open-modal i {
+        font-size: 1.5em; /* حجم الأيقونة */
+        color: #007bff; /* لون الأيقونة */
+    }
+
+    .open-modal:hover i {
+        color: #0056b3; /* لون الأيقونة عند التمرير */
+    }
+</style>
+<table class="table">
+    <thead>
+        <tr>
+                
+            <th>
+                @Html.DisplayNameFor(model => model.recept_data)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.present_data)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.accept)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.job_advertisementId)
+            </th>
+
+            <th>المتقدم</th>
+            <th>التوصيات</th>
+             <th>العمليات</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.recept_data)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.present_data)
+                </td>
+
+                <td>
+                    @if (item.accept == 0)
+                    {
+                        <span class="text-warning">في الانتظار</span>
+                    }
+                    else if (item.accept == 1)
+                    {
+                        <span class="text-success">مقبول</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">مرفوض</span>
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.time)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.name_job)
+
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.full_name)
+
+                </td>
+               
+             @*    <td class="job-title" data-id="@item.job_advertisementId">
+                    <span>جاري التحميل...</span>
+                </td>
+                <td class="ser-title" data-id="@item.searcherId">
+                    <span>جاري التحميل...</span>
+                </td> *@
+
+                <td>
+                    @{
+                        double percentage = item.matchPercentage;
+                        if (percentage > 80)
+                        {
+                            <text>موصى به (@percentage%)</text>
+                        }
+                        else
+                        {
+                            @percentage
+
+                            <text>%</text>
+                        }
+                    }
+                <td style="display: flex; align-items: center; gap: 10px;">
+                    <!-- زر القبول -->
+                    <form asp-action="AcceptOrder" asp-controller="Order" method="post">
+                        <input type="hidden" name="id" value="@item.orderId" />
+                        <button type="submit" class="btn btn-success">
+                            قبول
+                        </button>
+                    </form>
+
+
+                    @{
+                        var companyId = Context.Session.GetInt32("UserID") ?? 0;
+                    }
+                    <a href="/Chat/Index?chatId=@(item.searcherId + "_" + companyId)&readerId=@companyId" class="btn btn-primary">
+                        فتح المحادثة
+                    </a>
+
+                    <!-- زر الرفض -->
+                    <form asp-action="RejectOrder" asp-controller="Order" method="post">
+                        <input type="hidden" name="id" value="@item.orderId" />
+                        <button type="submit" class="btn btn-danger">
+                            رفض
+                        </button>
+                    </form>
+                </td>
+
+                @*      <td>
+                    <form asp-action="AcceptOrder" asp-controller="Order" method="post" style="display: inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-success">قبول</button>
+                    </form>
+                    |
+
+                    <a href="javascript:void(0);" class="open-modal" data-url="/Massage/Create" data-title="اضافة">
+                        <i class="bi bi-envelope"></i> <!-- أيقونة رسالة -->
+                    </a>
+                    |
+                    <form asp-action="RejectOrder" asp-controller="Order" method="post" style="display: inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-danger">
+                            رفض
+                        </button>
+                    </form>
+
+
+
+            </td>  *@
+                @*  <td >
+                    <a href="javascript:void(0);" class="btn btn-success  open-modal"
+                       data-url="/Order/Edit/@item.Id" data-title="تعديل البيانات">
+                        تعديل
+                    </a>| <a href="javascript:void(0);" class="btn btn-danger  open-modal"
+                             data-url="/Order/Delete/@item.Id" data-title=" حذف البيانات ">
+                        حذف
+                    </a>
+            </td>  *@
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+    $(document).ready(function () {
+        $(".job-title").each(function () {
+            var cell = $(this);
+            var jobId = cell.data("id");
+
+            $.ajax({
+                url: "/Order/GetJobTitle",
+                type: "GET",
+                data: { jobId: jobId },
+                success: function (response) {
+                    cell.html(response); // استبدال المحتوى باسم الوظيفة
+                },
+                error: function () {
+                    cell.html("غير معروف");
+                }
+            });
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $(".ser-title").each(function () {
+            var cell = $(this);
+            var jobId = cell.data("id");
+
+            $.ajax({
+                url: "/Order/GetSearTitle",
+                type: "GET",
+                data: { jobId: jobId },
+                success: function (response) {
+                    cell.html(response); // استبدال المحتوى باسم الوظيفة
+                },
+                error: function () {
+                    cell.html("غير معروف");
+                }
+            });
+        });
+    });
+</script>
+
+

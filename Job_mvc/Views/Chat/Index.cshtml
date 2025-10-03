@@ -1,0 +1,347 @@
+﻿@model List<MessageModel>
+@{
+    ViewData["Title"] = "Chat";
+    var chatId = ViewBag.ChatId;
+    var readerId = ViewBag.ReaderId;
+    var ids = chatId.Split('_');
+    var searcherId = ids[0];
+    var companyId = ids[1];
+}
+
+<div class="chat-container">
+    <div class="messages" id="messages">
+        @foreach (var message in Model.OrderByDescending(m => m.Timestamp))
+        {
+            <div class="message @(message.SenderId == readerId ? "my-message" : "other-message")">
+                <div class="message-content">@message.Text</div>
+                <div class="message-time">@message.Timestamp.ToString("g")</div>
+                @if (message.SenderId == readerId)
+                {
+                    <div class="message-status">
+                        @{
+                            var recipientId = message.SenderId == searcherId ? companyId : searcherId;
+                            var readKey = $"{recipientId}-{recipientId}";
+                        }
+                        @(message.IsRead != null && message.IsRead.ContainsKey(readKey) && message.IsRead[readKey] ? "✓✓" : "✓")
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="message-input">
+        <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." />
+        <button id="sendButton" onclick="sendMessage()">
+            <span class="button-text">إرسال</span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+        </button>
+    </div>
+    <div id="messageStatus" class="message-status-toast"></div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const searcherId = '@searcherId';
+            const companyId = '@companyId';
+            const readerId = '@readerId';
+
+            // Initialize Firebase
+            const firebaseConfig = {
+                apiKey: "AIzaSyD7eTzs2I6bUyNk5M6hq0AHE7jisaijoHY",
+                authDomain: "jop-project-6e8d3.firebaseapp.com",
+                databaseURL: "https://jop-project-6e8d3-default-rtdb.firebaseio.com",
+                projectId: "jop-project-6e8d3",
+                storageBucket: "jop-project-6e8d3.firebasestorage.app",
+                messagingSenderId: "205433380220",
+                appId: "1:205433380220:web:a89f0193176a602a97d8f9",
+                measurementId: "G-VQ7HH9T29M"
+            };
+
+            firebase.initializeApp(firebaseConfig);
+            const database = firebase.database();
+
+            // Listen for new messages
+            const messagesRef = database.ref('chats/@chatId/messages');
+            messagesRef.on('child_added', (snapshot) => {
+                const message = snapshot.val();
+                const messageId = snapshot.key;
+                console.log('New message received:', message);
+
+                // Mark message as read if it's received
+                if (message.senderId !== readerId) {
+                    markMessageAsRead(messageId);
+                }
+
+                addMessageToUI(message, messageId);
+                scrollToBottom();
+            });
+
+            // Listen for read status changes
+            messagesRef.on('child_changed', (snapshot) => {
+                const message = snapshot.val();
+                const messageId = snapshot.key;
+                updateMessageStatus(message, messageId);
+            });
+
+            function markMessageAsRead(messageId) {
+                $.ajax({
+                    url: '/Chat/MarkAsRead',
+                    type: 'POST',
+                    data: {
+                        chatId: '@chatId',
+                        messageId: messageId,
+                        readerId: readerId
+                    }
+                });
+            }
+
+            function updateMessageStatus(message, messageId) {
+                const statusDiv = $(`#status-${messageId}`);
+                if (statusDiv.length) {
+                    const recipientId = message.senderId === searcherId ? companyId : searcherId;
+                    const readKey = `${recipientId}-${recipientId}`;
+                    const isRead = message.isRead && message.isRead[readKey];
+                    statusDiv.text(isRead ? '✓✓' : '✓');
+                }
+            }
+
+            function addMessageToUI(message, messageId) {
+                const messagesDiv = $('#messages');
+                const messageDiv = $('<div>').addClass('message')
+                    .addClass(message.senderId === readerId ? 'my-message' : 'other-message')
+                    .attr('id', `msg-${messageId}`);
+
+                const contentDiv = $('<div>').addClass('message-content').text(message.text);
+                const timeDiv = $('<div>').addClass('message-time').text(formatTimestamp(message.timestamp));
+
+                messageDiv.append(contentDiv).append(timeDiv);
+
+                // Add read status only for sent messages
+                if (message.senderId === readerId) {
+                    const recipientId = message.senderId === searcherId ? companyId : searcherId;
+                    const readKey = `${recipientId}-${recipientId}`;
+                    const statusDiv = $('<div>')
+                        .addClass('message-status')
+                        .attr('id', `status-${messageId}`)
+                        .text(message.isRead && message.isRead[readKey] ? '✓✓' : '✓');
+                    messageDiv.append(statusDiv);
+                }
+
+                messagesDiv.append(messageDiv);
+            }
+
+            function formatTimestamp(timestamp) {
+                try {
+                    return new Date(timestamp).toLocaleString('ar-SA');
+                } catch {
+                    return 'الآن';
+                }
+            }
+
+            function scrollToBottom() {
+                const messagesDiv = document.getElementById('messages');
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+
+            window.sendMessage = function () {
+                console.log('sendMessage function called');
+                const messageInput = $('#messageInput');
+                const text = messageInput.val().trim();
+
+                if (text) {
+                    $('#sendButton').prop('disabled', true);
+                    $('.spinner-border').removeClass('d-none');
+                    $('.button-text').text('جاري الإرسال...');
+
+                    $.ajax({
+                        url: '/Chat/SendMessage',
+                        type: 'POST',
+                        data: {
+                            chatId: '@chatId',
+                            text: text,
+                            senderId: '@readerId',
+                            readerId: '@readerId'
+                        },
+                        success: function (response) {
+                            console.log('Response:', response);
+                            if (response.success) {
+                                messageInput.val('');
+                                showMessageStatus('تم إرسال الرسالة بنجاح!');
+                            } else {
+                                showMessageStatus('فشل إرسال الرسالة: ' + (response.error || 'خطأ غير معروف'), true);
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error:', error);
+                            showMessageStatus('فشل إرسال الرسالة. الرجاء المحاولة مرة أخرى.', true);
+                        },
+                        complete: function () {
+                            $('#sendButton').prop('disabled', false);
+                            $('.spinner-border').addClass('d-none');
+                            $('.button-text').text('إرسال');
+                        }
+                    });
+                }
+            };
+
+            function showMessageStatus(message, isError = false) {
+                const statusDiv = $('#messageStatus');
+                statusDiv.text(message)
+                    .removeClass('success error')
+                    .addClass(isError ? 'error' : 'success')
+                    .show();
+
+                setTimeout(() => {
+                    statusDiv.fadeOut();
+                }, 3000);
+            }
+
+            $('#messageInput').on('keypress', function (e) {
+                if (e.which === 13) {
+                    sendMessage();
+                }
+            });
+
+            scrollToBottom();
+        });
+    </script>
+
+    <style>
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9f9f9;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            max-width: 70%;
+        }
+
+        .my-message {
+            background: #4285f4;
+            color: white;
+            margin-left: auto;
+        }
+
+        .other-message {
+            background: white;
+            margin-right: auto;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-content {
+            margin-bottom: 5px;
+        }
+
+        .message-time {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .my-message .message-time {
+            color: #e6e6e6;
+        }
+
+        .message-status {
+            font-size: 12px;
+            text-align: left;
+            margin-top: 5px;
+            color: #888;
+        }
+
+        .my-message .message-status {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .message-input {
+            display: flex;
+            padding: 10px;
+            background: #eee;
+        }
+
+        .message-input input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .message-input button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .message-status-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            border-radius: 4px;
+            color: white;
+            display: none;
+            z-index: 1000;
+            animation: fadeInOut 3s ease-in-out;
+        }
+
+        .message-status-toast.success {
+            background-color: #28a745;
+        }
+
+        .message-status-toast.error {
+            background-color: #dc3545;
+        }
+
+        @@keyframes fadeInOut {
+                0% {
+                    opacity: 0;
+                }
+
+                10% {
+                    opacity: 1;
+                }
+
+                90% {
+                    opacity: 1;
+                }
+
+                100% {
+                    opacity: 0;
+                }
+            }
+
+            .spinner-border {
+                margin-left: 5px;
+            }
+
+            button:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+        </style>
+    }

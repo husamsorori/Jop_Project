@@ -1,0 +1,83 @@
+﻿@model Job_mvc.Models.InterestExperienceViewModel
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+
+}
+<div class="container">
+    <div class="profile-card">
+        <form asp-controller="InterestExperience" asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- بيانات Interest -->
+            <div class="form-group">
+                <label asp-for="Name" class="control-label">الاهتمام</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <!-- بيانات Skil -->
+            <div class="form-group">
+                <label asp-for="Name_Skil" class="control-label">الاهتمام</label>
+                <input asp-for="Name_Skil" class="form-control" />
+                <span asp-validation-for="Name_Skil" class="text-danger"></span>
+            </div>
+
+            <!-- بيانات Experience -->
+            <div class="form-group">
+                <label asp-for="Name_comp" class="control-label">اسم الشركة</label>
+                <input asp-for="Name_comp" class="form-control" />
+                <span asp-validation-for="Name_comp" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Type_Exper" class="control-label">نوع الخبرة</label>
+                <input asp-for="Type_Exper" class="form-control" />
+                <span asp-validation-for="Type_Exper" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Start_Date" class="control-label">تاريخ البداية</label>
+                <input asp-for="Start_Date" class="form-control" type="date" />
+                <span asp-validation-for="Start_Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="End_Date" class="control-label">تاريخ النهاية</label>
+                <input asp-for="End_Date" class="form-control" type="date" />
+                <span asp-validation-for="End_Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Name_Exper" class="control-label"></label>
+                <input asp-for="Name_Exper" class="form-control" />
+                <span asp-validation-for="Name_Exper" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="State" class="control-label"></label>
+                <input asp-for="State" class="form-control" />
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Salry" class="control-label"></label>
+                <input asp-for="Salry" class="form-control" />
+                <span asp-validation-for="Salry" class="text-danger"></span>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn btn-save">إنشاء</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@{
+    var id_user = Context.Session.GetInt32("UserID") ?? 0;
+}
+@* 
+<a href="javascript:void(0);" class="btn btn-primary  open-modal"
+   data-url="/Searcher/Edit/@id_user" data-title="تعديل المعلومات الشخصية">
+    المعلومات الشخصية
+</a>
+<a href="javascript:void(0);" class="btn btn-primary open-modal"
+   data-url="/Experience/Create" data-title="اضافة خبرة  ">
+    الخبرات
+</a> *@

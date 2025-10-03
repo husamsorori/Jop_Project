@@ -1,0 +1,19 @@
+﻿@model Job_mvc.Models.Job_advertisement
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = null;
+
+}
+
+<h1>حذف البيانات</h1>
+
+<h3> :هل انت متاكد من حذف بيانات  </h3>
+<div>
+    <h4>@Html.DisplayFor(model => model.Name_job)</h4>
+    <hr />
+
+   
+        <a asp-action="Delete1" asp-route-id="model.ID">تاكيد الحذف</a>
+
+</div>

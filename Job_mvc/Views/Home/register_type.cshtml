@@ -1,0 +1,110 @@
+﻿@{
+    Layout = null; // لا نستخدم الـ Layout لأننا نعرض الصفحة داخل Modal
+}
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - وظيفتي</title>
+    <link rel="stylesheet" href="~/css/register_type.css" asp-append-version="true" />
+       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="curved-header">
+        <h1 class="header-title">إنشاء حساب</h1>
+    </header>
+
+    <div class="curved-body">
+        <div class="main-container">
+            <div class="illustration-container">
+                <img src="~/img/001.png" alt="MYJOB Logo" class="logo">
+            </div>
+
+            <div class="buttons-container">
+               @*  <button   class="type-btn jobseeker-btn">
+                    <span class="btn-icon">👤</span>
+                    <span  class="btn-text">باحث عن وظيفة شاغرة</span>
+
+                </button> *@
+                <button href="javascript:void(0);" class="type-btn jobseeker-btn open-modal"
+                   data-url="/Searcher/Create" >
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">باحث عن وظيفة شاغرة</span>
+                </button>
+
+                <button href="javascript:void(0);" class="type-btn jobseeker-btn open-modal"
+                        data-url="/Company/Create">
+                    <span class="btn-icon">🏢</span>
+                    <span class="btn-text">  شركة: باحثين عن موظفين   </span>
+                </button>
+            </div>
+
+            <button class="back-btn">العودة</button>
+        </div>
+    </div>
+    <!-- Modal عام يمكنه تحميل أي صفحة بحجم تلقائي -->
+    <div class="modal fade" id="dynamicModal" tabindex="-1" aria-labelledby="dynamicModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <!-- إزالة القيود على الحجم -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dynamicModalLabel">تحميل...</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalContent">
+                        <!-- سيتم تحميل محتوى الصفحة هنا -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(document).on("click", ".open-modal", function (e) {
+                e.preventDefault();
+
+                var url = $(this).data("url"); // رابط الصفحة
+                var title = $(this).data("title"); // عنوان المودال
+
+                $("#dynamicModalLabel").text(title); // تغيير عنوان المودال
+                $("#modalContent").html('<div class="text-center p-3"><span class="spinner-border"></span></div>'); // عرض تحميل مؤقت
+
+                $.get(url, function (data) {
+                    $("#modalContent").html(data); // تحميل المحتوى
+                    setTimeout(() => adjustModalSize(), 100); // ضبط الحجم بعد التحميل
+                    $("#dynamicModal").modal("show"); // عرض المودال
+                });
+            });
+
+            function adjustModalSize() {
+                var modalDialog = $("#dynamicModal .modal-dialog");
+                modalDialog.css("max-width", ""); // إعادة ضبط الحجم
+
+                var modalHeight = $("#modalContent").outerHeight(); // الحصول على ارتفاع المحتوى
+                if (modalHeight < 300) {
+                    modalDialog.css("max-width", "400px"); // حجم صغير إذا كان المحتوى قصيرًا
+                } else if (modalHeight < 600) {
+                    modalDialog.css("max-width", "600px"); // حجم متوسط
+                } else {
+                    modalDialog.css("max-width", "80%"); // استخدام نسبة مئوية للمحتويات الكبيرة
+                }
+            }
+        });
+    </script>
+
+</body>
+</html> 

@@ -1,0 +1,252 @@
+@model List<ChatModel>
+@{
+    ViewData["Title"] = "الدردشات";
+    var companyId = ViewBag.CompanyId;
+}
+
+<div class="container mt-4">
+    <div class="header-actions">
+        <h2>الدردشات الخاصة بك</h2>
+        <a href="/Job_advertisement/Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-right"></i>
+            العودة للوظائف
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            لا توجد دردشات حالياً
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var chat in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card chat-card">
+                        <div class="card-body">
+                            <div class="chat-content">
+                                <div class="chat-header">
+                                    <div class="user-info">
+                                        <div class="avatar-container">
+                                            <img src="@(chat.Searcher?.ImageUrl ?? "/images/default-avatar.png")" 
+                                                 class="rounded-circle chat-avatar" 
+                                                 alt="صورة المستخدم" />
+                                            @if (chat.Messages?.LastOrDefault()?.IsRead?.ContainsKey($"{companyId}-{companyId}") == false)
+                                            {
+                                                <span class="notification-badge">
+                                                    جديد
+                                                </span>
+                                            }
+                                        </div>
+                                        <div class="user-details">
+                                            <h5 class="user-name">@(chat.Searcher?.FullName ?? "مستخدم غير معروف")</h5>
+                                            <div class="last-message">
+                                                @if (chat.Messages?.LastOrDefault() != null)
+                                                {
+                                                    <p class="message-text">@chat.Messages.LastOrDefault().Text</p>
+                                                    <small class="message-time">
+                                                        @DateTime.Parse(chat.Messages.LastOrDefault().Timestamp.ToString()).ToString("g")
+                                                    </small>
+                                                }
+                                                else
+                                                {
+                                                    <p class="no-messages">لا توجد رسائل</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-actions">
+                                    <a href="@Url.Action("Index", new { chatId = chat.ChatId, readerId = companyId })" 
+                                       class="btn btn-primary chat-button">
+                                        <i class="fas fa-comments"></i>
+                                        فتح المحادثة
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .chat-card {
+        transition: transform 0.2s;
+        border: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        background: #fff;
+        border-radius: 12px;
+    }
+
+    .chat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .chat-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .chat-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .avatar-container {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .chat-avatar {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #dc3545;
+        color: white;
+        font-size: 0.7rem;
+        padding: 0.25em 0.6em;
+        border-radius: 10px;
+        border: 2px solid #fff;
+    }
+
+    .user-details {
+        flex-grow: 1;
+        min-width: 0; /* Prevents text overflow */
+    }
+
+    .user-name {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .last-message {
+        margin-top: 5px;
+    }
+
+    .message-text {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+    }
+
+    .message-time {
+        display: block;
+        color: #999;
+        font-size: 0.8rem;
+        margin-top: 2px;
+    }
+
+    .no-messages {
+        margin: 0;
+        color: #999;
+        font-style: italic;
+        font-size: 0.9rem;
+    }
+
+    .chat-actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .chat-button {
+        width: 100%;
+        max-width: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        background-color: #007bff;
+        border: none;
+        transition: background-color 0.2s;
+    }
+
+    .chat-button:hover {
+        background-color: #0056b3;
+    }
+
+    .chat-button i {
+        font-size: 1rem;
+    }
+
+    .alert {
+        padding: 20px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        // تهيئة Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyD7eTzs2I6bUyNk5M6hq0AHE7jisaijoHY",
+            authDomain: "jop-project-6e8d3.firebaseapp.com",
+            databaseURL: "https://jop-project-6e8d3-default-rtdb.firebaseio.com",
+            projectId: "jop-project-6e8d3",
+            storageBucket: "jop-project-6e8d3.firebasestorage.app",
+            messagingSenderId: "205433380220",
+            appId: "1:205433380220:web:a89f0193176a602a97d8f9",
+            measurementId: "G-VQ7HH9T29M"
+        };
+
+        // تهيئة Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const companyId = '@companyId';
+        console.log('Company ID:', companyId);
+
+        // الاستماع للتغييرات في الدردشات
+        const chatsRef = firebase.database().ref('chats');
+        chatsRef.orderByChild('companyId').equalTo(companyId).on('value', (snapshot) => {
+            console.log('Chats update received:', snapshot.val());
+            if (snapshot.exists()) {
+                // تحديث الصفحة عند وجود تغييرات
+                location.reload();
+            }
+        });
+    </script>
+}

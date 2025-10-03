@@ -1,0 +1,170 @@
+﻿@model Job_mvc.Models.Searcher
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+
+}
+<style>
+    .custom-file-upload {
+        display: inline-block;
+        padding: 10px 20px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: 0.3s;
+        text-align: center;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .custom-file-upload:hover {
+            background-color: #0056b3;
+        }
+
+        .custom-file-upload i {
+            font-size: 20px;
+        }
+
+    .file-input {
+        display: none; /* إخفاء حقل الإدخال */
+    }
+
+    #file-name {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+<div class="container">
+    <div class="rofile-card">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+            <div class="form-group">
+                <label asp-for="Full_name" class="control-label"></label>
+                <input asp-for="Full_name" class="form-control" />
+                <span asp-validation-for="Full_name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Type_work_hours" class="control-label"></label>
+                <input asp-for="Type_work_hours" class="form-control" />
+                <span asp-validation-for="Type_work_hours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="age" class="control-label"></label>
+                <input asp-for="age" class="form-control" />
+                <span asp-validation-for="age" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Pass" class="control-label"></label>
+                <input asp-for="Pass" class="form-control" />
+                <span asp-validation-for="Pass" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">الجنس</label>
+                <div>
+                    <label>
+                        <input type="radio" asp-for="Gendr" value="Male" /> ذكر
+                    </label>
+                    <label class="ms-3">
+                        <input type="radio" asp-for="Gendr" value="Female" /> أنثى
+                    </label>
+                </div>
+                <span asp-validation-for="Gendr" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Cv" class="control-label"></label>
+                <input asp-for="Cv" class="form-control" />
+                <span asp-validation-for="Cv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Special" class="control-label"></label>
+                <input asp-for="Special" class="form-control" />
+                <span asp-validation-for="Special" class="text-danger"></span>
+            </div>
+
+       @*      <div class="form-group">
+                <label class="control-label">الجنس</label>
+                <div>
+                    <label>
+                        <input type="radio" asp-for="Gendr" value="Male" /> ذكر
+                    </label>
+                    <label class="ms-3">
+                        <input type="radio" asp-for="Gendr" value="Female" /> أنثى
+                    </label>
+                </div>
+                <span asp-validation-for="Gendr" class="text-danger"></span>
+            </div> *@
+
+            <div class="form-group">
+                <label asp-for="Education_level" class="control-label"></label>
+                <select asp-for="Education_level" class="form-control" asp-items="ViewBag.EducationLevels">
+                    <option value="">-- اختر المستوى التعليمي --</option>
+                </select>
+                <span asp-validation-for="Education_level" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Img" class="control-label">رفع صورة</label>
+
+                <label for="file" class="custom-file-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> اضغط لاختيار صورة
+                </label>
+
+                <input type="file" id="file" name="file" class="file-input" onchange="updateFileName()" />
+
+                <span id="file-name">لم يتم اختيار أي صورة</span>
+
+                <span asp-validation-for="Img" class="text-danger"></span>
+            </div>
+
+            <script>
+                function updateFileName() {
+                    var input = document.getElementById("file");
+                    var fileName = input.files.length > 0 ? input.files[0].name : "لم يتم اختيار أي صورة";
+                    document.getElementById("file-name").textContent = fileName;
+                }
+            </script>
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="B_Date" class="control-label"></label>
+                <input type="date" asp-for="B_Date" class="form-control" />
+                <span asp-validation-for="B_Date" class="text-danger"></span>
+            </div>
+           @*  <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <input asp-for="UserId" class="form-control" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div> *@
+            <div class="buttons">
+                <button type="submit" class="btn btn-save">إنشاء</button>
+                <a asp-action="Index" class="btn btn-pdf">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

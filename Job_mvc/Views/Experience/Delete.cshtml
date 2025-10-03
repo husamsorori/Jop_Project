@@ -1,0 +1,20 @@
+﻿@model Job_mvc.Models.Experience
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = null;
+
+}
+
+<h1>حذف البيانات</h1>
+
+<h3> :هل انت نتاكد من حذف بيانات  </h3>
+<div>
+    <h4>@Html.DisplayFor(model => model.Name_Exper)</h4>
+    <hr />
+    
+    <form asp-action="Delete">
+        <input type="submit" value="تاكيد الحذف" class="btn btn-danger" /> |
+       
+    </form>
+</div>

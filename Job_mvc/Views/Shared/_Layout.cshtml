@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Job_mvc</title>
+    <link rel="stylesheet" href="~/css/stayle.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+
+    <link rel="stylesheet" href="~/fontawesome/css/all.css" />
+    <link rel="stylesheet" href="~/css/personal_data.css" asp-append-version="true" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome للأيقونات -->
+    
+        
+
+
+    <script src="~/js/firebase-config.js"></script>
+    <script src="~https://www.gstatic.com/firebasejs/11.5.0/firebase-app.js"></script>
+    <script src="~https://www.gstatic.com/firebasejs/11.5.0/firebase-analytics.js"></script>
+    <script src="~https://www.gstatic.com/firebasejs/11.5.0/firebase-database.js"></script>
+
+
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body style="background-color:#f8f9fa">
+
+    @{
+        var rol = Context.Session.GetString("GetuserType") ?? "غير معروف";
+        var id_user = Context.Session.GetInt32("UserID") ?? 0;
+    }
+
+    <aside class="sidebar">
+
+        
+            @if (rol == "Searchers")
+            {
+            <div class="logo">
+                <a href="#">
+                    <img src="~/img/bank_136173.png" alt="مشروع وضيفتي" style="cursor: pointer;" />
+                </a>
+               
+            </div>
+            <nav>
+                <ul>
+                   
+                    <li>
+
+                        <br />
+                        <a href="javascript:void(0);" class="far fa-file-alt open-modal"
+                           data-url="@Url.Action("Cv", "Searcher", new { Id = id_user })"
+                           data-title=" البيانات الشخصية">
+                            @* <i class="fas fa-mult"></i> *@
+                            <br />
+                            <span>السيرة الذاتية</span>
+                        </a>
+
+                    </li>
+                    <li>
+                        <a asp-controller="Order" asp-action="Accepted" asp-route-SearcherId="@id_user">
+                            <i class="far fa-file-alt"></i><br /> تم التقديم
+                        </a>
+                    </li>
+
+
+
+                </ul>
+            </nav>
+            }
+
+           else{
+          
+
+          @*      <div class="logo">
+                <a href="javascript:void(0);" class=" open-modal"
+                   data-url="@Url.Action("Edit", "Company", new { Id = id_user })" data-title="بيانات الشركة">
+        <img src="~/img/bank_136173.png" alt="بيانات الشركة" style="cursor: pointer;" />
+    </a>
+</div> *@
+
+            <div class="logo">
+                <a href="javascript:void(0);" class=" open-modal"
+                   data-url="/Company/Edit/@id_user" data-title="بيانات الشركة">
+                    @await Component.InvokeAsync("ProfileICompany", new { userId = id_user })
+                    <span> بيانات الشركة</span>
+                </a>
+            </div>
+            <br />
+            <br />
+<nav>
+                <ul>
+                    <li class="active">
+                        <a asp-controller="Home" asp-action="Index"><i class="fas fa-chart-line"></i></a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Job_advertisement" asp-action="Index3" >
+                            <i class="far fa-file-alt"></i>
+                        </a>
+                    </li>
+
+
+
+                    <li><a asp-controller="Order" asp-action="Index"><i class="fas fa-users"></i></a></li>
+@*                     <li><a asp-controller="Searcher" asp-action="Index"><i class="fas fa-coins"></i></a></li>
+ *@                </ul>
+            </nav>
+           }
+
+
+           
+
+
+       
+        <div class="bottom-nav">
+            <ul>
+                <li><a href="#"><i class="fas fa-cog"></i></a></li>
+            </ul>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="main-header">
+            <div class="header-left">
+                <div class="cart-badge">
+                   @*  <i class="fas fa-shopping-cart"></i>
+                    <span class="badge"></span> *@
+                </div>
+                @* <div class="notification-badge">
+                    <i class="fas fa-bell"></i 
+                    <span class="badge">13</span>
+                </div> *@
+                <a asp-controller="Massage" asp-action="Index" class="notification-badge">
+                   @*  <i class="fas fa-bell"></i> *@
+                    @* <span class="badge"></span> *@
+                    @* <span>نوع الحساب: @rol</span>
+
+                    <span>رقم المستخدم: @id_user</span> *@
+                </a> 
+                <a asp-controller="User" asp-action="Login" class="notification-badge">
+                   تسجيل الخروج
+                 
+                </a>
+
+
+            </div>
+            <div class="header-right">
+                <button class="mobile-menu-btn">
+                    <span class="menu-icon"></span>
+                </button>
+                <div class="search-box">
+                    <input type="text" placeholder="Search" />
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+        </header>
+   
+        @await Component.InvokeAsync("Statistics")
+
+
+        @RenderBody()
+    </main>
+
+
+    @*   @if (rol == "Searchers" || rol == null)
+        { *@
+    <div class="sidebar_o right-sidebar">
+      
+            <div class="user-profiles">
+                <style>
+                .sidebar {
+                    position: fixed; /* يجعل العنصر ثابتًا عند التمرير */
+                    top: 0; /* تثبيت العنصر من الأعلى */
+                    left: 0; /* تثبيت العنصر من اليسار */
+                /*     width: 250px; /* تحديد عرض مناسب */ */
+                    height: 100vh; /* يأخذ ارتفاع الشاشة بالكامل */
+                   /*  background-color: #f8f9fa; /* لون الخلفية */
+                    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+                    overflow-y: auto; /* إضافة تمرير إذا كان المحتوى كبيرًا */ */
+                }
+
+                .profile-item {
+                    text-align: center; /* محاذاة النص والصورة في المنتصف */
+                    margin-bottom: 30px; /* مسافة بين العناصر */
+                }
+
+                    .profile-item a {
+                        text-decoration: none; /* إزالة الخط تحت الرابط */
+                        color: black; /* جعل لون الرابط أسود */
+                        display: flex;
+                        flex-direction: column; /* ترتيب العناصر عموديًا */
+                        align-items: center; /* محاذاة في المنتصف */
+                    }
+
+                    .profile-item i {
+                        font-size: 20px; /* حجم الأيقونة */
+                        margin-bottom: 5px; /* مسافة بين الأيقونة والنص */
+                    }
+
+                    .profile-item span {
+                        font-size: 18px; /* حجم النص */
+                    }
+            </style>
+             @if (rol == "Searchers")
+            {
+                <div class="profile-item">
+                    <a href="javascript:void(0);" class="btn btn-sccess open-modal"
+                       data-url="/Searcher/Edit/@id_user" data-title="تعديل المستخدم">
+                        @await Component.InvokeAsync("ProfileImage", new { userId = id_user })
+                        <span>بيانات المستخدم</span>
+                    </a>
+                </div>
+        
+
+            <div class="profile-item">
+                <a asp-controller="Experience" asp-action="Index">
+                    <i class="fas fa-briefcase"></i>
+                    <span>الخبرات</span>
+                </a>
+            </div>
+      @*       <div class="profile-item">
+              
+                <a href="javascript:void(0);" class="btn btn-primary open-modal"
+                   data-url="@Url.Action("Cv", "Searcher", new { Id = id_user })"
+                   data-title=" البيانات الشخصية">
+                    <i class="fas fa-mult"></i>
+                    <span>السيرة الذاتية</span>
+                </a>
+
+            </div> *@
+
+            <div class="profile-item">
+                <a asp-controller="Skil" asp-action="Index">
+                    <i class="fas fa-tools"></i>
+                    <span>المهارات</span>
+                </a>
+            </div>
+
+            <div class="profile-item">
+                <a asp-controller="interest" asp-action="Index">
+                    <i class="fas fa-heart"></i>
+                    <span>الاهتمامات</span>
+                </a>
+            </div>
+            <div class="profile-item">
+                    <a asp-controller="Job_advertisement" asp-action="Index2">
+                    <i class="fas fa-search"></i>
+                    <span>البحث عن وضيفة</span>
+                </a>
+            </div>
+
+            }
+            else{
+               
+
+            }
+        </div>
+       
+    </div>
+    
+
+    
+    <!-- إضافة القائمة اليمنى بعد المحتوى الرئيسي -->
+   
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+
+    <!-- Modal عام يمكنه تحميل أي صفحة بحجم تلقائي -->
+    <div class="modal fade" id="dynamicModal" tabindex="-1" aria-labelledby="dynamicModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <!-- إزالة القيود على الحجم -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dynamicModalLabel">تحميل...</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalContent">
+                        <!-- سيتم تحميل محتوى الصفحة هنا -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    
+    <script>
+        $(document).ready(function () {
+            $(document).on("click", ".open-modal", function (e) {
+                e.preventDefault();
+
+                var url = $(this).data("url"); // رابط الصفحة
+                var title = $(this).data("title"); // عنوان المودال
+
+                $("#dynamicModalLabel").text(title); // تغيير عنوان المودال
+                $("#modalContent").html('<div class="text-center p-3"><span class="spinner-border"></span></div>'); // عرض تحميل مؤقت
+
+                $.get(url, function (data) {
+                    $("#modalContent").html(data); // تحميل المحتوى
+                    setTimeout(() => adjustModalSize(), 100); // ضبط الحجم بعد التحميل
+                    $("#dynamicModal").modal("show"); // عرض المودال
+                });
+            });
+
+            function adjustModalSize() {
+                var modalDialog = $("#dynamicModal .modal-dialog");
+                modalDialog.css("max-width", ""); // إعادة ضبط الحجم
+
+                var modalHeight = $("#modalContent").outerHeight(); // الحصول على ارتفاع المحتوى
+                if (modalHeight < 300) {
+                    modalDialog.css("max-width", "400px"); // حجم صغير إذا كان المحتوى قصيرًا
+                } else if (modalHeight < 600) {
+                    modalDialog.css("max-width", "600px"); // حجم متوسط
+                } else {
+                    modalDialog.css("max-width", "80%"); // استخدام نسبة مئوية للمحتويات الكبيرة
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,58 @@
+﻿@model Job_mvc.Models.Experience
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+
+}
+
+<form asp-action="Create" method="post">
+      
+            <div class="form-group">
+                <label asp-for="Name_comp" class="control-label"></label>
+                <input asp-for="Name_comp" class="form-control" />
+                <span asp-validation-for="Name_comp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Type_Exper" class="control-label"></label>
+                <input asp-for="Type_Exper" class="form-control" />
+                <span asp-validation-for="Type_Exper" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Start_Date" class="control-label"></label>
+                <input type="date" asp-for="Start_Date" class="form-control" />
+                <span asp-validation-for="Start_Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="End_Date" class="control-label"></label>
+                <input type="date" asp-for="End_Date" class="form-control" />
+                <span asp-validation-for="End_Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Name_Exper" class="control-label"></label>
+                <input asp-for="Name_Exper" class="form-control" />
+                <span asp-validation-for="Name_Exper" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="State" class="control-label"></label>
+                <input asp-for="State" class="form-control" />
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Salry" class="control-label"></label>
+                <input asp-for="Salry" class="form-control" />
+                <span asp-validation-for="Salry" class="text-danger"></span>
+            </div>
+    <!-- تمرير userId -->
+    <input type="hidden" name="userId" value="@ViewBag.UserId" />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-success">حفظ</button>
+    </div>
+        </form>
+ 
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

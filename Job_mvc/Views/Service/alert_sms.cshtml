@@ -1,0 +1,23 @@
+﻿@if (TempData.ContainsKey("msg"))
+{
+    <div id="temp-message" class="alert alert-info">
+        @TempData["msg"]
+    </div>
+}
+@if (ViewBag.msg != null)
+{
+    <div id="viewbag-message" class="alert alert-info">
+        @ViewBag.msg
+    </div>
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        setTimeout(function () {
+            $("#temp-message, #viewbag-message").fadeOut("slow", function () {
+                $(this).remove(); // Remove the element after fading out
+            });
+        }, 5000); // 5000 milliseconds = 5 seconds
+    });
+</script>

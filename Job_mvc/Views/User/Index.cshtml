@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Job_mvc.Models.User>
+
+@{
+    ViewData["Title"] = "إدارة المستخدمين";
+}
+
+<h2>إدارة المستخدمين</h2>
+
+<!-- زر فتح النموذج المنبثق لإنشاء مستخدم جديد -->
+<a href="javascript:void(0);" class="btn btn-primary open-modal"
+   data-url="/User/Create" data-title="إنشاء مستخدم جديد">
+    إنشاء مستخدم جديد
+</a>
+
+
+<div class="table-container mt-3">
+    <table class="table">
+        <thead>
+            <tr>
+
+                <th>@Html.DisplayNameFor(model => model.Password)</th>
+                <th>@Html.DisplayNameFor(model => model.User_type)</th>
+                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                <th>@Html.DisplayNameFor(model => model.Gender)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Password)</td>
+                    <td>@Html.DisplayFor(modelItem => item.User_type)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Gender)</td>
+                    <td>
+                        <a href="javascript:void(0);" class="btn btn-primary  open-modal"
+                           data-url="/User/Edit/@item.Id" data-title="تعديل المستخدم">
+                            تعديل
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

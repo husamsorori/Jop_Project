@@ -1,0 +1,47 @@
+﻿@model Job_mvc.Models.Searcher
+
+@{
+    ViewData["Title"] = "Cv";
+    Layout = null;
+}
+@{
+    var id_user = Context.Session.GetInt32("UserID") ?? 0;
+}
+<div class="container">
+    <!-- تحسين التصميم باستخدام Flexbox -->
+    <div class="d-flex flex-column align-items-center">
+
+            @if (!string.IsNullOrEmpty(Model.Img))
+            {
+                <img src="@Model.Img"
+                     class="thumbnail rounded-circle"
+                     onclick="showImageModal('@Model.Img')"
+                     style="width: 30%; height: 30%; cursor: pointer;">
+            }
+            else
+            {
+                <span>لا يوجد صورة</span>
+            }
+        
+
+        <!-- عرض الاسم داخل مربع الـ dd في المنتصف -->
+        <div class="profile-card text-center">
+            <h4>@Html.DisplayFor(model => model.Full_name)</h4>
+            @*  <dd class="col-sm-10"> 
+                
+            </dd>  *@
+
+
+             <a href="javascript:void(0);" class="btn btn-primary open-modal"
+   data-url="/Searcher/CreateCv" data-title="  بيانات السيره الذاتيه">
+    ادخال السيرة الذاتية يدويا
+</a>
+<br />
+            <a asp-controller="Order" asp-action="Accepted" asp-route-SearcherId="@id_user" class="btn btn-info">
+                <i class="far fa-file-alt"></i> عرض الطلبات
+            </a>
+
+        
+        </div>
+    </div>
+</div>

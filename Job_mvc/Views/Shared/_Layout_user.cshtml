@@ -1,0 +1,278 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Job_mvc</title>
+    <link rel="stylesheet" href="~/css/stayle.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/fontawesome/css/all.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="logo.png" alt="الملف الشخصي">
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a asp-controller="Searcher" asp-action="Index"><i class="fas fa-chart-line"></i></a></li>
+                <li><a asp-controller="Job_advertisement" asp-action="Index"><i class="far fa-file-alt"></i></a></li>
+                <li><a asp-controller="Work_file" asp-action="Index"><i class="fas fa-chart-bar"></i></a></li>
+                <li><a asp-controller="Order" asp-action="Index"><i class="fas fa-users"></i></a></li>
+                <li><a asp-controller="Searcher_Data" asp-action="Index"><i class="fas fa-coins"></i></a></li>
+            </ul>
+        </nav>
+        <div class="bottom-nav">
+            <ul>
+                <li><a href="#"><i class="fas fa-cog"></i></a></li>
+            </ul>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="main-header">
+            <div class="header-left">
+                <div class="cart-badge">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge">2</span>
+                </div>
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">13</span>
+                </div>
+                @* <div class="message-badge"> *@
+                @*     <i class="fas fa-envelope"></i> *@
+                @*     <span class="badge">13</span> *@
+                @* </div> *@
+
+            </div>
+            <div class="header-right">
+                <button class="mobile-menu-btn">
+                    <span class="menu-icon"></span>
+                </button>
+                <div class="search-box">
+                    <input type="text" placeholder="Search" />
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+        </header>
+        @{
+            // التحقق مما إذا كنا في الصفحة الرئيسية
+            bool isHomePage = ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" &&
+            ViewContext.RouteData.Values["Action"]?.ToString() == "Index";
+        }
+
+        @if (!isHomePage)
+        {
+            <!-- قسم الإحصائيات -->
+            <div class="stats-container">
+                <div class="stat-card blue">
+                <div class="stat-content">
+                    <div class="stat-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845
+                        a 15.9155 15.9155 0 0 1 0 31.831
+                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845
+                        a 15.9155 15.9155 0 0 1 0 31.831
+                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="percentage">75%</div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="value">1,402</div>
+                        <div class="label">إجمالي المبيعات</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card light-blue">
+                <div class="stat-content">
+                    <div class="stat-header">
+                        <div class="stat-value">13K</div>
+                        <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                    </div>
+                    <div class="stat-footer">
+                        <div class="stat-label">وظائف اخرى</div>
+                        <div class="stat-change">+38%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card grey">
+                <div class="stat-content">
+                    <div class="stat-header">
+                        <div class="stat-value">8.549K</div>
+                        <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                    </div>
+                    <div class="stat-footer">
+                        <div class="stat-label"> إجمالي الطلبات</div>
+                        <div class="stat-change negative">-15%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-content">
+                    <div class="stat-header">
+                        <div class="stat-value">$98K</div>
+                        <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                    </div>
+                    <div class="stat-footer">
+                        <div class="stat-label">إجمالي الإيرادات</div>
+                        <div class="stat-change">+11%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+        @RenderBody()
+    </main>
+
+    <!-- إضافة القائمة اليمنى بعد المحتوى الرئيسي -->
+    <div class="sidebar_o right-sidebar">
+        <div class="user-profiles">
+            <div class="profile-item">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <span class="status-dot online"></span>
+            </div>
+            <div class="profile-item">
+                @* <img class="profile-img" src="~/images/profile.jpg" alt="User" /> *@
+               @*  <span class="status-dot offline"></span> *@
+            </div>
+            <div class="profile-item">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <span class="status-dot online"></span>
+            </div>
+            <div class="profile-item">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <span class="status-dot offline"></span>
+            </div>
+            <div class="profile-item">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <span class="status-dot online"></span>
+            </div>
+            <div class="profile-item">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <span class="status-dot online"></span>
+            </div>
+            <div class="profile-item">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <span class="status-dot offline"></span>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+@* <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Job_mvc</title>
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/fontawesome/css/all.css" />
+    <link rel="stylesheet" href="~/css/stayle.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="dashboard-container">
+     
+         <div class="sidebar left-sidebar">
+            <div class="user-profile">
+                <img class="profile-img" src="~/images/profile.jpg" alt="User profile" />
+            </div>
+            <nav class="sidebar-nav">
+                <a class="nav-item active" asp-controller="Home" asp-action="Index">
+                    <span class="icon dashboard-icon"></span>
+                </a>
+                <a class="nav-item active" asp-controller="Work_file" asp-action="Index">
+                    <span class="icon box-icon"> اصحاب العمل</span>
+                </a>
+                <a class="nav-item active" asp-controller="User" asp-action="Index">
+                    <span class="icon file-icon">
+                        <i class="fas fa-users text-gray-400 text-2xl">
+                        </i>
+                    </span>
+                </a>
+                <a class="nav-item active" asp-controller="Order" asp-action="Index">
+                    <span class="icon users-icon"> المقدمين</span>
+                </a>
+                <a class="nav-item active" asp-controller="Home" asp-action="Index">
+                    <span class="icon database-icon">jhg</span>
+                </a>
+                <a class="nav-item active" asp-controller="Order" asp-action="Index">
+                    <i class="fas fa-users text-gray-400 text-2xl">
+                    </i>
+                </a>
+            </nav>
+        </div>
+ 
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn">
+                        <span class="menu-icon"></span>
+                    </button>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search" />
+                        <span class="search-icon"></span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="notification-badge">
+                        <span class="fas fa-bell"></span>
+                        <span class="badge">1</span>
+                    </div>
+                    <div class="message-badge">
+                        <span class="envelope-icon"></span>
+                        <span class="badge">13</span>
+                    </div>
+                    <div class="cart-badge">
+                        <span class="cart-icon"></span>
+                        <span class="badge">2</span>
+                    </div>
+                    <img class="profile-img" src="~/images/profile.jpg" alt="User profile" />
+                </div>
+            </header>
+
+            @RenderBody()
+        </main>
+
+        <!-- Right Sidebar -->
+        <div class="sidebar right-sidebar">
+            <div class="user-profiles">
+                <img class="profile-img" src="~/img/bank_1361273.png" alt="User" />
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+                <img class="profile-img" src="~/images/profile.jpg" alt="User" />
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+ *@
+

@@ -1,0 +1,93 @@
+﻿@model Job_mvc.Models.Job_advertisement
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+
+}
+
+<div class="container">
+    <div class="profile-card">
+        @using (Html.BeginForm("Create", "Job_advertisement", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+        {
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CompanyId" />
+@* 
+            <div class="form-group">
+                <label asp-for="CompanyId" class="control-label">معرّف الشركة</label>
+                <input  asp-for="CompanyId" class="form-control" readonly value="@Model.CompanyId" />
+                <span asp-validation-for="CompanyId" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                <label asp-for="Name_job" class="control-label"></label>
+                <input asp-for="Name_job" class="form-control" />
+                <span asp-validation-for="Name_job" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Permanence_type" class="control-label"></label>
+                <input asp-for="Permanence_type" class="form-control" />
+                <span asp-validation-for="Permanence_type" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Type_of_place" class="control-label"></label>
+                <input asp-for="Type_of_place" class="form-control" />
+                <span asp-validation-for="Type_of_place" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descrip" class="control-label"></label>
+                <input asp-for="Descrip" class="form-control" />
+                <span asp-validation-for="Descrip" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Special" class="control-label"></label>
+                <input asp-for="Special" class="form-control" />
+                <span asp-validation-for="Special" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Salry" class="control-label"></label>
+                <input asp-for="Salry" class="form-control" />
+                <span asp-validation-for="Salry" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Period_Exper" class="control-label"></label>
+                <input asp-for="Period_Exper" class="form-control" />
+                <span asp-validation-for="Period_Exper" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Period_work" class="control-label"></label>
+                <input type="date" asp-for="Period_work" class="form-control" />
+                <span asp-validation-for="Period_work" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Time_work" class="control-label"></label>
+                <input asp-for="Time_work" class="form-control" />
+                <span asp-validation-for="Time_work" class="text-danger"></span>
+            </div>
+
+            <input type="hidden" asp-for="Works_FileId" />
+           @*  <div class="form-group">
+                <label asp-for="Works_FileId" class="control-label"></label>
+                <input asp-for="Works_FileId" class="form-control" />
+                <span asp-validation-for="Works_FileId" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                @Html.DropDownListFor(model => model.CountryId, (SelectList)ViewBag.Country, "اختار الدوله ", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CountryId, "", new { @class = "text-danger" })
+            </div>
+            <div class="buttons">
+                <button type="submit" class="btn btn-save">إنشاء</button>
+                <a asp-action="Index" class="btn btn-pdf">العودة للقائمة</a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

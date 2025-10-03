@@ -1,0 +1,75 @@
+﻿@model Job_mvc.Models.Order
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+
+<div class="container">
+    <div class="profile-card">
+        <form id="myForm" asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Recept_data" class="control-label"></label>
+                <input type="date" asp-for="Recept_data" class="form-control" />
+                <span asp-validation-for="Recept_data" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Present_data" class="control-label"></label>
+                <input type="date" asp-for="Present_data" class="form-control" />
+                <span asp-validation-for="Present_data" class="text-danger"></span>
+            </div>
+        
+            <div class="form-group">
+                <label asp-for="Time" class="control-label"></label>
+                <input type="time" asp-for="Time" class="form-control" />
+                <span asp-validation-for="Time" class="text-danger"></span>
+            </div>
+
+            <input type="hidden" asp-for="Job_advertisementId" />
+            <input type="hidden" asp-for="SearcherId" />
+
+         @*    <div class="form-group">
+                <label asp-for="Job_advertisementId" class="control-label"></label>
+                <input asp-for="Job_advertisementId" class="form-control" readonly />
+                <span asp-validation-for="Job_advertisementId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SearcherId" class="control-label"></label>
+                <input asp-for="SearcherId" class="form-control" readonly />
+                <span asp-validation-for="SearcherId" class="text-danger"></span>
+            </div> *@
+
+            <div class="form-group">
+                <input type="submit" value="تقديم" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+@*   <div class="form-group">
+                <label asp-for="Number_Present" class="control-label"></label>
+                <input asp-for="Number_Present" class="form-control" />
+                <span asp-validation-for="Number_Present" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Statuse" class="control-label"></label>
+                <input asp-for="Statuse" class="form-control" />
+                <span asp-validation-for="Statuse" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Accept" class="control-label"></label>
+                <input asp-for="Accept" class="form-control" />
+                <span asp-validation-for="Accept" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Un_Accept" class="control-label"></label>
+                <input asp-for="Un_Accept" class="form-control" />
+                <span asp-validation-for="Un_Accept" class="text-danger"></span>
+            </div> *@

@@ -1,0 +1,392 @@
+﻿@model IEnumerable<Job_mvc.Models.Job_advertisement>
+
+@{
+    ViewData["Title"] = "Index";
+}
+@{
+    var rol = Context.Session.GetString("GetuserType");
+    var id_user = Context.Session.GetInt32("UserID") ?? 0;
+
+}
+
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .btn-info:hover {
+        background-color: #138496;
+        color: white;
+    }
+
+    .btn-info i {
+        margin-left: 5px;
+    }
+
+    .filter-form {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="table-container">
+    <div class="header-actions">
+        <h1>الوظائف المتاحة</h1>
+        <div class="action-buttons">
+            @if (rol == "Admin")
+            {
+                <a href="javascript:void(0);" class="btn btn-primary open-modal" data-url="/Job_advertisement/Create"
+                    data-title="الاعلان عن وظيفة جديدة">
+                    الاعلان عن وظيفة
+                </a>
+              @*   <a href="/Chat/CompanyChats" class="btn btn-info">
+                    <i class="fas fa-comments"></i>
+                    الدردشات
+                </a> *@
+            }
+         @*    else
+            {
+                <a href="/Chat/SearcherChats" class="btn btn-info">
+                    <i class="fas fa-comments"></i>
+                    دردشاتي
+                </a>
+            } *@
+        </div>
+    </div>
+
+    @if (rol != "Admin")
+    {
+        <div class="filter-form">
+
+            <div class="row">
+                <div class="col-md-3">
+                    <label>التخصص</label>
+                    <input type="text" name="special" class="form-control" placeholder="مثلاً: برمجة، محاسبة">
+                </div>
+                <div class="col-md-3">
+                    <label>الراتب</label>
+                    <input type="number" name="Salry" class="form-control" placeholder="الحد الأدنى للراتب">
+                </div>
+                <div class="col-md-3">
+                    <label>الموقع</label>
+                    <input type="text" name="location" class="form-control" placeholder="مثلاً: صنعاء، عدن">
+                </div>
+                <div class="col-md-3">
+                    <label>نوع الوظيفة</label>
+                    <select name="jobType" class="form-control">
+                        <option value="">اختر النوع</option>
+                        <option value="دوام كامل">دوام كامل</option>
+                        <option value="دوام جزئي">دوام جزئي</option>
+                        <option value="عن بعد">عن بعد</option>
+                    </select>
+                </div>
+            </div>
+            <br>
+            <button type="submit" class="btn btn-primary">فلترة النتائج</button>
+            <a asp-controller="Job_advertisement" asp-action="Index1" asp-route-CompanyId="@id_user" class="btn btn-primary">فرز حسب السيرة الذاتية</a>
+
+
+        </div>
+    }
+
+    <table class="table">
+
+
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name_job)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Permanence_type)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Type_of_place)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Location)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Descrip)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Special)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Salry)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Period_Exper)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Period_work)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Time_work)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CompanyId)
+                </th>
+             @*    <th>
+                    @Html.DisplayNameFor(model => model.Works_FileId)
+                </th> *@
+                <th>
+                    @Html.DisplayNameFor(model => model.CountryId)
+                </th>
+
+                <th>العمليات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name_job)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Permanence_type)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Type_of_place)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Location)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descrip)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Special)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Salry)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Period_Exper)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Period_work)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Time_work)
+                    </td>
+                     <td class="company-name" data-company-id="@item.CompanyId">
+                        <span>جاري التحميل...</span>
+                    </td>
+                  @*   <td>
+                        @Html.DisplayFor(modelItem => item.CompanyId)
+                    </td> *@
+                  @*   <td>
+                        @Html.DisplayFor(modelItem => item.Works_FileId)
+                    </td> *@
+                    <td class="country-name" data-country-id="@item.CountryId">
+                        <span>جاري التحميل...</span>
+                    </td>
+                   
+                    <td>
+                        @if (rol == "Admin")
+                        {
+                            <a href="javascript:void(0);" class="btn btn-success open-modal" data-url="/Job_advertisement/Edit/@item.Id"
+                                data-title="تعديل">
+                                تعديل
+                            </a>
+                            <a asp-action="Delete1" asp-route-id="@item.Id" class="btn btn-danger"> حذف</a>
+                         
+                        }
+                        else
+                        {
+                            <div class="btn-group" role="group">
+                                <a href="javascript:void(0);" class="btn btn-primary"
+                                    onclick="openOrderModal('/Order/Create', @item.Id, @id_user)">
+                                    تقديم
+                                </a>
+                                <a href="javascript:void(0);" class="btn btn-info"
+                                    onclick="initializeChat(@item.CompanyId, @id_user)">
+                                    <i class="fas fa-comments"></i>
+                                    دردشة
+                                </a>
+                            </div>
+                        }
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // الحصول على عناصر حقول البحث
+        const specialInput = document.querySelector('input[name="special"]');
+        const salaryInput = document.querySelector('input[name="Salry"]');
+        const locationInput = document.querySelector('input[name="location"]');
+        const jobTypeSelect = document.querySelector('select[name="jobType"]');
+
+        // جميع صفوف الجدول
+        const rows = document.querySelectorAll('tbody tr');
+
+        // دالة الفلترة
+        function filterJobs() {
+            const specialValue = specialInput.value.toLowerCase();
+            const salaryValue = parseInt(salaryInput.value) || 0;
+            const locationValue = locationInput.value.toLowerCase();
+            const jobTypeValue = jobTypeSelect.value;
+
+            rows.forEach(row => {
+                // الحصول على قيم الخلايا لكل صف
+                const specialCell = row.querySelector('td:nth-child(6)').textContent.toLowerCase();
+                const salaryCell = parseInt(row.querySelector('td:nth-child(7)').textContent) || 0;
+                const locationCell = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+                const jobTypeCell = row.querySelector('td:nth-child(2)').textContent;
+
+                // تطبيق شروط الفلترة
+                const specialMatch = !specialValue || specialCell.includes(specialValue);
+                const salaryMatch = !salaryValue || salaryCell >= salaryValue;
+                const locationMatch = !locationValue || locationCell.includes(locationValue);
+                const jobTypeMatch = !jobTypeValue || jobTypeCell === jobTypeValue;
+
+                // إظهار/إخفاء الصف بناء على النتائج
+                row.style.display = (specialMatch && salaryMatch && locationMatch && jobTypeMatch) ? '' : 'none';
+            });
+        }
+
+        // إضافة مستمعي الأحداث لحقول البحث
+        specialInput.addEventListener('input', filterJobs);
+        salaryInput.addEventListener('input', filterJobs);
+        locationInput.addEventListener('input', filterJobs);
+        jobTypeSelect.addEventListener('change', filterJobs);
+    });
+</script>
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">تقديم طلب</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- سيتم تحميل واجهة الإضافة هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openOrderModal(url, jobId, userId) {
+        fetch(url + '?jobId=' + jobId + '&userId=' + userId)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('modalBody').innerHTML = data;
+                $('#myModal').modal('show');
+            });
+    }
+
+    function initializeChat(companyId, searcherId) {
+        const chatId = `${searcherId}_${companyId}`;
+        fetch(`/Chat/InitializeChat?chatId=${chatId}&searcherId=${searcherId}&companyId=${companyId}`, {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = `/Chat/Index?chatId=${data.chatId}&readerId=${searcherId}`;
+                } else {
+                    console.error('Error:', data.error);
+                    alert('حدث خطأ أثناء بدء المحادثة. الرجاء المحاولة مرة أخرى.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('حدث خطأ أثناء بدء المحادثة. الرجاء المحاولة مرة أخرى.');
+            });
+    }
+</script>
+
+
+    <script>
+        $(document).ready(function () {
+            $(".company-name").each(function () {
+                var cell = $(this);
+                var companyId = cell.data("company-id"); // جلب معرّف الشركة من data attribute
+
+                $.ajax({
+                    url: "@Url.Action("GetCompanyName", "Job_advertisement")", // استبدل YourControllerName باسم الكنترولر الفعلي
+                    type: "GET",
+                    data: { companyId: companyId },
+                    success: function (response) {
+                        cell.html(response); // عرض اسم الشركة
+                    },
+                    error: function () {
+                        cell.html("غير معروف"); // عرض رسالة خطأ
+                    }
+                });
+            });
+        });
+    </script>
+<script>
+    $(document).ready(function () {
+        $(".country-name").each(function () {
+            var cell = $(this);
+            var countryId = cell.data("country-id"); // التصحيح هنا: استخدام countryId بدلاً من companyId
+
+            $.ajax({
+                url: "@Url.Action("GetCountryName", "Job_advertisement")",
+                type: "GET",
+                data: { countryId: countryId }, // التصحيح هنا: إرسالها كـ countryId وليس companyId
+                success: function (response) {
+                    cell.html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching country name:", error); // تسجيل الخطأ للتصحيح
+                    cell.html("غير معروف");
+                }
+            });
+        });
+    });
+</script>
+
+@*                      
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@Html.ActionLink("Delete", "Delete", new {  id=item.Id  })
+ *@ @*  @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ }) *@
+
+@section Scripts {
+   @*  // ... existing code ... *@
+}

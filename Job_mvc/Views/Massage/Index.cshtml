@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Job_mvc.Models.Message>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<a href="javascript:void(0);" class="btn btn-primary open-modal"
+   data-url="/Massage/Create" data-title="  اضافة">
+    اضافة رسالة
+</a>
+
+<table class="table">
+    <thead>
+        <tr>
+         @*    <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.Content)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Date_of_receipt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SearcherId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Works_FileId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+          @*   <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td> *@
+            <td>
+                @Html.DisplayFor(modelItem => item.Content)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Time)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date_of_receipt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SearcherId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Works_FileId)
+            </td>
+                <td>
+                   @*  <a href="javascript:void(0);" class="btn btn-primary  open-modal"
+                       data-url="/User/Edit/@item.Id" data-title="تعديل المستخدم">
+                        تعديل
+                    </a> *@
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

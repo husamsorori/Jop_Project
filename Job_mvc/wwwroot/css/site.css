@@ -1,0 +1,120 @@
+
+/*:root {
+    --primary-color: #4A90E2;
+    --secondary-color: #F5F7FA;
+    --text-color: #2C3E50;
+    --hover-color: #E8EEF4;
+    --btn-save-color: #4A90E2;
+    --btn-pdf-border: #4A90E2;
+    --btn-pdf-bg: white;
+    --btn-pdf-text: #4A90E2;
+}*/
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--secondary-color);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    color: var(--text-color);
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+    input:focus {
+        border-color: var(--primary-color);
+    }
+
+.text-danger {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.text-end {
+    text-align: right;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--btn-save-color);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--btn-pdf-bg);
+    color: var(--btn-pdf-text);
+    border: 1px solid var(--btn-pdf-border);
+}
+
+.modal-dialog {
+    max-width: fit-content;
+    width: auto;
+}
+
+.modal-content {
+    max-height: 90vh; /* ·„‰⁄ «·„Êœ«· „‰ √‰ Ì’»Õ √ÿÊ· „‰ «·‘«‘… */
+    overflow-y: auto; /*  ›⁄Ì· «· „—Ì— ⁄‰œ «·Õ«Ã… */
+    padding: 15px;
+}

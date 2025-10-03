@@ -1,0 +1,30 @@
+﻿<script>
+    function showImage(src) {
+        // إنشاء النافذة المنبثقة
+        var modal = document.createElement('div');
+        modal.classList.add('modal-image');
+
+        // إنشاء زر الإغلاق
+        var closeBtn = document.createElement('span');
+        closeBtn.classList.add('close');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.onclick = function () {
+            modal.style.display = 'none';
+            modal.remove();
+        };
+
+        // إنشاء عنصر الصورة
+        var img = document.createElement('img');
+        img.src = src;
+
+        // إضافة عناصر إلى النافذة
+        modal.appendChild(closeBtn);
+        modal.appendChild(img);
+
+        // إضافة النافذة إلى الجسم
+        document.body.appendChild(modal);
+
+        // عرض النافذة
+        modal.style.display = 'block';
+    }
+</script>

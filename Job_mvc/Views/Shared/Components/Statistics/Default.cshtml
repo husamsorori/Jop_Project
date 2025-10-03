@@ -1,0 +1,106 @@
+﻿@using Job_mvc.Models.ViewModels
+@model StatisticsViewModel
+<div class="stats-container">
+    <div class="stat-card blue">
+        <div class="stat-content">
+            <div class="stat-circle">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845
+                        a 15.9155 15.9155 0 0 1 0 31.831
+                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845
+                        a 15.9155 15.9155 0 0 1 0 31.831
+                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage">@Model.JobsCount%</div>
+            </div>
+            <div class="stat-info">
+                <div class="value">@Model.JobsCount</div>
+                <div class="label">إجمالي الوظائف</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card light-blue">
+        <div class="stat-content">
+            <div class="stat-header">
+                <div class="stat-value">@Model.JobsCount</div>
+                <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+            </div>
+            <div class="stat-footer">
+                <div class="stat-label"> تم التوظيف</div>
+                <div class="stat-change">+@Model.JobsCount</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card grey">
+        <div class="stat-content">
+            <div class="stat-header">
+                <div class="stat-value">@Model.OrdersCount</div>
+                <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+            </div>
+            <div class="stat-footer">
+                <div class="stat-label"> إجمالي الطلبات</div>
+                <div class="stat-change negative">@Model.OrdersCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="stat-card blue">
+        <div class="stat-content">
+            <div class="stat-header">
+                <div class="stat-value">@Model.CompaniesCount</div>
+                <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+            </div>
+            <div class="stat-footer">
+                <div class="stat-label"> الشركات</div>
+                <div class="stat-change">+@Model.CompaniesCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+@* <div class="stats-container">
+    <div class="stat-card bg-primary">
+        <h3>عدد الشركات</h3>
+        <span class="count">@Model.CompaniesCount</span>
+    </div>
+
+    <div class="stat-card bg-success">
+        <h3>عدد الوظائف</h3>
+        <span class="count">@Model.JobsCount</span>
+    </div>
+
+    <div class="stat-card bg-info">
+        <h3>عدد المتقدمين</h3>
+        <span class="count">@Model.OrdersCount</span>
+    </div>
+</div>
+
+<style>
+    .stats-container {
+        display: flex;
+        gap: 15px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        flex: 1;
+        min-width: 200px;
+        padding: 20px;
+        border-radius: 8px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+        .stat-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+    .count {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+</style> *@
